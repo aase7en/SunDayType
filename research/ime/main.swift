@@ -10,6 +10,7 @@ func check(_ condition: @autoclosure () -> Bool, _ name: String) {
 }
 func feed(_ string: String, _ s: inout Composition) { for c in string { _ = s.step(.text(String(c)), admitted: true) } }
 let noMark = NSRange(location:NSNotFound,length:0)
+check(NSClassFromString(PilotGate.controllerName) == PilotController.self,"compiled controller exact Objective-C lookup without instantiation")
 check(Admission.allows(bundleID:"com.apple.TextEdit",secureInput:false,unicode:true,mainThread:true),"admit explicit TextEdit")
 check(!Admission.allows(bundleID:"com.apple.TextEdit",secureInput:true,unicode:true,mainThread:true),"deny secure input")
 check(!Admission.allows(bundleID:"com.apple.Safari",secureInput:false,unicode:true,mainThread:true),"deny browser")

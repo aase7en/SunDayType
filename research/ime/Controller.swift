@@ -2,8 +2,9 @@ import Cocoa
 import InputMethodKit
 import Carbon
 
-// Compile-only prototype. The harness never instantiates this controller or
-// starts IMKServer. No input source registration/selection/install is provided.
+// Research prototype. The synthetic harness never instantiates this controller.
+// A separately compiled bundle has an explicit local arming gate; no source
+// registration/selection/install code is provided.
 @objc(SunDayTypePilotController)
 final class PilotController: IMKInputController {
     private var composition = Composition()
@@ -13,7 +14,8 @@ final class PilotController: IMKInputController {
 
     private func permitted(_ sender: Any?) -> (IMKTextInput, ObjectIdentifier)? {
         // Never inspect event text or query document ranges until this check.
-        guard Thread.isMainThread, !IsSecureEventInputEnabled(), let sender,
+        guard Thread.isMainThread, PilotGate.currentBundleArmed(),
+              !IsSecureEventInputEnabled(), let sender,
               let input = sender as? IMKTextInput else { return nil }
         let object = sender as AnyObject
         guard Admission.allows(bundleID: input.bundleIdentifier(), secureInput: false,
@@ -54,7 +56,8 @@ final class PilotController: IMKInputController {
     // changes after a write, stop; do not issue retries or duplicate events.
     private func apply(_ decision: IMEDecision, to input: IMKTextInput, id: ObjectIdentifier,
                        selected: NSRange) -> Bool {
-        guard Thread.isMainThread, !IsSecureEventInputEnabled() else { abandon(); return false }
+        guard Thread.isMainThread, PilotGate.currentBundleArmed(),
+              !IsSecureEventInputEnabled() else { abandon(); return false }
         let standard = NSRange(location:NSNotFound,length:0)
         switch decision {
         case .pass: return false
