@@ -6,3 +6,7 @@
 - **V1**: reproducible native builds, compatibility matrix, accessibility and safe undo. Notarization only if user later elects an appropriate Apple signing path; no subscription required by this project.
 
 Every milestone: design → synthetic RED/GREEN → source review → native QA → documented limitations → exact commit/release. Do not publish data or claim live test evidence that was not run.
+
+### Selected input source research
+
+The draft [`research/ime`](../research/ime/README.md) checks an InputMethodKit approach that avoids system-wide background monitoring: a user-selected input source with marked text and an internal English/Thai reading. It is a compiled synthetic research harness, not a registered input method or ready release. A real TextEdit-only isolated pilot is required before implementing installation; unsupported clients and secure/unknown ranges must fail closed. The v0.1 explicit Services/window remains unchanged.
