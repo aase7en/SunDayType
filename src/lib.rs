@@ -1,6 +1,12 @@
 //! Offline keyboard layout conversion. No filesystem, network, subprocess,
 //! logging, persistence, or global input hooks.
+mod decision;
+mod engine_ffi;
 mod layout;
+mod prediction;
+pub use decision::*;
+pub use engine_ffi::{sdt_decide_utf8, sdt_predict_utf8};
+pub use prediction::*;
 use std::ffi::{c_char, CStr, CString};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
