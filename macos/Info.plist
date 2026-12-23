@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>SunDayType</string>
+<key>CFBundleDisplayName</key><string>SunDayType</string>
+<key>CFBundleIdentifier</key><string>com.aase7en.sundaytype</string>
+<key>CFBundleExecutable</key><string>SunDayType</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>0.1.0</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>LSUIElement</key><true/>
+<key>LSMinimumSystemVersion</key><string>13.0</string>
+<key>NSServices</key><array>
+<dict><key>NSMenuItem</key><dict><key>default</key><string>SunDayType: English keys → Thai</string></dict><key>NSMessage</key><string>correctSelection</string><key>NSPortName</key><string>SunDayType</string><key>NSUserData</key><string>0</string><key>NSSendTypes</key><array><string>public.utf8-plain-text</string></array><key>NSReturnTypes</key><array><string>public.utf8-plain-text</string></array></dict>
+<dict><key>NSMenuItem</key><dict><key>default</key><string>SunDayType: Thai keys → English</string></dict><key>NSMessage</key><string>correctSelection</string><key>NSPortName</key><string>SunDayType</string><key>NSUserData</key><string>1</string><key>NSSendTypes</key><array><string>public.utf8-plain-text</string></array><key>NSReturnTypes</key><array><string>public.utf8-plain-text</string></array></dict>
+</array>
+</dict></plist>

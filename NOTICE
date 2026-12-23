@@ -1,0 +1,10 @@
+SunDayType includes an adapted Thai Kedmanee physical-key mapping from RightType
+contributors (Copyright 2026), via RightType-mac, pinned at
+https://github.com/lungkao/RightType-mac/commit/e6451fe7ebe9b9000c1cc17fd663d9493a00ef8b
+Original project: https://github.com/k-affan-th/RightType
+MIT OR Apache-2.0 (see LICENSE-MIT and LICENSE-APACHE).
+
+SunDayType's user interface, bounded conversion API, starter lexicon,
+acceptance tests and packaging are separate additions. No upstream word lists,
+fonts, icons, global keyboard hooks or install/start-on-login scripts are bundled.
+No affiliation or endorsement by RightLang or RightType is implied.

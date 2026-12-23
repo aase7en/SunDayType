@@ -1,0 +1,7 @@
+# Security and privacy boundaries
+
+The prototype is a user-invoked text converter, not a keyboard monitor. Its Rust core contains a static keyboard table and manually authored starter vocabulary, no I/O or telemetry. AppKit gets only text entered into its own window or explicitly selected through a macOS Service. In-app preview is separate from input; copying/replacing always needs an explicit user action. No data leaves the process except user-requested copy/Service output. A user clipboard is governed by macOS and may be viewed by other software, so do not use the app for passwords or patient data.
+
+`Suggest` uses conservative exact vocabulary checks, preserving unknown and many token/secret-like forms. It is not a DLP control. Manual conversion intentionally maps any supported character, so verify the result before using it. No auto-learn, recent history or key logging. Clearing the visible fields does not promise forensic memory wiping. The C bridge is limited to UTF-8 text up to 1 MiB and rejects invalid mode/NUL (Swift shell) inputs.
+
+No upstream global event-tap, startup script or clipboard injection shell was incorporated. No Accessibility, Input Monitoring, screen recording, or network entitlement is required for this implementation. A future global feature is a separate security review milestone and must not inherit permissions from this app. Report security issues without attaching real typed text, credentials or patient information.
