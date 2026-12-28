@@ -19,6 +19,8 @@
 
 ใช้ Rust 1.75+ และ Xcode Command Line Tools, ไม่มี dependencies ภายนอก
 
+ตัว build script กำหนด deployment target เป็น macOS 13.0 และสร้างแอปตามสถาปัตยกรรมของเครื่องที่ใช้ build (`uname -m`) จึงไม่ใช่ Universal Binary; ยังไม่มีผลทดสอบยืนยันความเข้ากันได้ครบทุกเวอร์ชันหรือทุกสถาปัตยกรรม
+
 ```sh
 cargo test --locked
 bash macos/build.sh
